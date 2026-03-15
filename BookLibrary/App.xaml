@@ -1,0 +1,29 @@
+<Application x:Class="BookLibrary.App"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             StartupUri="MainWindow.xaml">
+    <Application.Resources>
+        <!--
+            Theme brushes live HERE in Application.Resources, not in MainWindow.Resources.
+
+            WHY THIS MATTERS:
+            ThemeService.Apply() writes to Application.Current.Resources.
+            DynamicResource in any Window resolves upward: own resources →
+            application resources. If brushes were declared in MainWindow.Resources
+            they would SHADOW the application-level entries, so DynamicResource
+            updates from ThemeService would never be seen by MainWindow controls.
+            Keeping them here means every Window (MainWindow, BookDetailWindow, etc.)
+            gets live theme updates automatically.
+        -->
+        <SolidColorBrush x:Key="AccentBrush"      Color="#6366F1"/>
+        <SolidColorBrush x:Key="AccentHoverBrush" Color="#4F46E5"/>
+        <SolidColorBrush x:Key="BgBrush"          Color="#F8FAFC"/>
+        <SolidColorBrush x:Key="SurfaceBrush"     Color="#FFFFFF"/>
+        <SolidColorBrush x:Key="BorderBrush2"     Color="#E2E8F0"/>
+        <SolidColorBrush x:Key="TextPrimary"      Color="#0F172A"/>
+        <SolidColorBrush x:Key="TextSecondary"    Color="#64748B"/>
+        <SolidColorBrush x:Key="SubtleBg"         Color="#F1F5F9"/>
+        <SolidColorBrush x:Key="CardBg"           Color="#FFFFFF"/>
+        <SolidColorBrush x:Key="SidebarBg"        Color="#F1F5F9"/>
+    </Application.Resources>
+</Application>
